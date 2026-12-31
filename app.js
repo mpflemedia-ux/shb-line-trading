@@ -1,0 +1,24 @@
+const services=[
+{en:'Landscape & Environmental Management',bm:'Pengurusan Landskap & Alam Sekitar',items:[
+['Landscape maintenance','Penyelenggaraan landskap'],['Grass cutting','Pemotongan rumput'],['Tree pruning','Pemangkasan pokok'],['Weed control spraying','Semburan racun rumpai'],['Organic fertilisation','Pembajaan organik'],['Watering using water tanker trucks','Penyiraman menggunakan lori tangki air'],['Site cleaning & landscape waste management','Pembersihan kawasan dan pengurusan sisa landskap']
+],feature:true},
+{en:'SHB AutoCare Hub',bm:'Pusat Penjagaan Kenderaan SHB',items:[
+['Car, truck, van & motorcycle washing','Cucian kereta, lori, van dan motosikal'],['Fleet washing services','Perkhidmatan cucian armada'],['Vehicle detailing','Perincian kenderaan'],['Vehicle interior cleaning','Pembersihan dalaman kenderaan'],['Corporate vehicle wash packages','Pakej cucian kenderaan korporat']
+],auto:true},
+{en:'Machinery & Equipment Rental',bm:'Sewaan Jentera & Peralatan',items:[
+['15-metre skylift rental','Sewaan Skylift 15 meter'],['RORO bin rental','Sewaan tong RORO'],['Machinery & work equipment rental','Sewaan jentera dan peralatan kerja']
+]},
+{en:'Transportation & Vehicle Support',bm:'Sokongan Pengangkutan & Kenderaan',items:[
+['PUSPAKOM runner service','Perkhidmatan runner PUSPAKOM'],['Commercial vehicle support','Perkhidmatan sokongan kenderaan komersial'],['Transport & machinery operational support','Sokongan operasi pengangkutan dan jentera']
+]},
+{en:'Facilities & Property Management',bm:'Pengurusan Kemudahan & Hartanah',items:[
+['Room rental management','Pengurusan penyewaan bilik'],['Premises facilities management','Pengurusan kemudahan premis'],['Grounds maintenance services','Perkhidmatan penyelenggaraan kawasan']
+]}];
+let lang='en';const grid=document.querySelector('#servicegrid'),select=document.querySelector('#service-select'),form=document.querySelector('#quote');
+const phrase=(en,bm)=>lang==='en'?en:bm;
+function renderServices(){let prior=select.value;grid.innerHTML=services.map((s,i)=>`<article class="service-card ${s.feature?'feature':''} ${s.auto?'auto':''}"><div><h3>${s[lang]}</h3><p class="sub">${s[lang==='en'?'bm':'en']}</p><ul>${s.items.map(x=>`<li>${x[lang==='en'?0:1]}</li>`).join('')}</ul><button class="learn-more" data-learn="${i}">${phrase('Explore service details','Terokai butiran perkhidmatan')}</button><button class="service-cta" data-service="${i}">${phrase('Request a quotation','Mohon sebut harga')}</button></div>${s.feature?'<div class="service-image" role="img" aria-label="Landscape maintenance" style="background-image:url(assets/landscape.jpg)"></div>':''}</article>`).join('');select.innerHTML=`<option value="">${phrase('Select a service','Pilih perkhidmatan')}</option>`+services.map((s,i)=>`<option value="${i}">${s[lang]}</option>`).join('');select.value=prior;grid.querySelectorAll('[data-service]').forEach(btn=>btn.addEventListener('click',()=>{select.value=btn.dataset.service;document.querySelector('#contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>form.elements.name.focus({preventScroll:true}),400)}))}
+function render(){document.documentElement.lang=lang==='bm'?'ms':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);document.querySelectorAll('[data-ph-en]').forEach(el=>el.placeholder=lang==='en'?el.dataset.phEn:el.dataset.phBm);document.querySelector('#language').innerHTML=lang==='en'?'<b>EN</b> / BM':'EN / <b>BM</b>';renderServices();document.dispatchEvent(new Event('shb-language'))}
+document.querySelector('#language').addEventListener('click',()=>{lang=lang==='en'?'bm':'en';render()});
+const menu=document.querySelector('#menu'),nav=document.querySelector('#navlinks');menu.addEventListener('click',()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+function message(){const fd=new FormData(form);const svc=services[Number(fd.get('service'))];return phrase('Hello SHB, I would like to request a quotation.','Salam SHB, saya ingin memohon sebut harga.')+'\n\n'+phrase('Name / Company: ','Nama / Syarikat: ')+fd.get('name')+'\n'+phrase('Contact: ','Hubungan: ')+fd.get('contact')+'\n'+phrase('Service: ','Perkhidmatan: ')+svc[lang]+'\n'+phrase('Project details: ','Butiran projek: ')+fd.get('details')}
+form.addEventListener('submit',e=>{e.preventDefault();window.open('https://wa.me/601111611522?text='+encodeURIComponent(message()),'_blank','noopener,noreferrer')});document.querySelector('#emailquote').addEventListener('click',()=>{if(form.reportValidity())location.href='mailto:shblinetrading@gmail.com?subject='+encodeURIComponent(phrase('Quotation enquiry','Pertanyaan sebut harga'))+'&body='+encodeURIComponent(message())});render();
