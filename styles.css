@@ -101,3 +101,22 @@
  .nav nav{gap:10px}
  .navactions{margin-left:auto;max-width:100%;flex-wrap:wrap}
 }
+
+/* Activity gallery reuses the existing gallery, filters and image dialog */
+.activity-photo{width:100%}
+.gallery .activity-photo img{display:block;width:100%}
+.activity-actions{justify-content:center;margin-top:28px}
+.activity-actions:has(#activity-more[hidden]){display:none}
+@media(max-width:600px){
+ .activity-actions .btn{display:flex;width:100%}
+}
+
+#activity-filters button{min-height:44px;min-width:44px}
+@media(min-width:851px){
+ #navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;white-space:nowrap}
+}
+@media(min-width:961px) and (max-width:1200px){
+ .nav{flex-wrap:wrap;gap:8px 12px;padding-block:12px}
+ .nav nav{gap:10px;flex-wrap:wrap}
+ .navactions{margin-left:auto;max-width:100%;flex-wrap:wrap}
+}

@@ -30,7 +30,14 @@ function renderProjects(){
  filters.innerHTML=categories.map(c=>`<button type="button" data-filter="${c[0]}" aria-pressed="${projectFilter===c[0]}">${c[lang==='en'?1:2]}</button>`).join('');
  filters.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{projectFilter=btn.dataset.filter;renderProjects();filters.querySelector('[aria-pressed="true"]').focus({preventScroll:true})});
  projectGrid.innerHTML=projects.filter(p=>projectFilter==='all'||p.cat===projectFilter).map(p=>`<article class="project-card"><div class="project-pair">${['during','after'].map(stage=>`<button type="button" class="project-photo" data-title="${p.title} — ${stage==='during'?phrase('During work','Semasa kerja'):phrase('After work','Selepas kerja')}" data-src="assets/project-${p.key}-${stage}.jpg"><img src="assets/project-${p.key}-${stage}.jpg" alt="${p.title}, ${stage==='during'?phrase('during work','semasa kerja'):phrase('after work','selepas kerja')}" loading="lazy"><span>${stage==='during'?phrase('During','Semasa'):phrase('After','Selepas')}</span></button>`).join('')}</div><div class="project-copy"><p class="project-category">${tr(p.scope)}</p><h3>${p.title}</h3><p class="project-agency">${p.agency}</p><p class="project-duration">${tr(p.duration)}</p><p>${tr(p.description)}</p></div></article>`).join('');
- projectGrid.querySelectorAll('.project-photo').forEach(btn=>btn.onclick=()=>{document.querySelector('#photo-title').textContent=btn.dataset.title;const im=document.querySelector('#photo-large');im.src=btn.dataset.src;im.alt=btn.dataset.title;document.querySelector('#photo-dialog').showModal()});
+ projectGrid.querySelectorAll('.project-photo').forEach(btn=>btn.onclick=()=>{openPhoto(btn.dataset.src,btn.dataset.title)});
+}
+function openPhoto(src,title,width,height){
+ document.querySelector('#photo-title').textContent=title;
+ const im=document.querySelector('#photo-large');
+ if(width&&height){im.width=width;im.height=height}else{im.removeAttribute('width');im.removeAttribute('height')}
+ im.src=src;im.alt=title;
+ document.querySelector('#photo-dialog').showModal();
 }
 document.querySelector('#photo-close').onclick=()=>document.querySelector('#photo-dialog').close();
 document.querySelector('#photo-dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
